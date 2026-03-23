@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopify Pakistan - Where Commerce Meets Creativity</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=General+Sans:wght@400;500;600;700&family=Crimson+Pro:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #FFF8F0;
+            --rust: #D97642;
+            --deep-green: #2D5F4C;
+            --navy: #1B3A52;
+            --terracotta: #C46D4A;
+            --sage: #8FA88E;
+            --warm-white: #FFFBF5;
+            --charcoal: #2A2A2A;
+            --gold: #D4AF37;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'General Sans', sans-serif;
+            background: var(--cream);
+            color: var(--charcoal);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Custom Cursor */
+        body {
+            cursor: none;
+        }
+
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--rust);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: all 0.1s ease;
+            transform: translate(-50%, -50%);
+        }
+
+        .cursor-follower {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--rust);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: all 0.3s ease;
+            transform: translate(-50%, -50%);
+            opacity: 0.5;
+        }
+
+        .cursor.active {
+            transform: translate(-50%, -50%) scale(1.5);
+            background: var(--rust);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 2rem 4%;
+            background: rgba(255, 248, 240, 0);
+            backdrop-filter: blur(0px);
+            border-bottom: 2px solid transparent;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        nav.scrolled {
+            background: rgba(255, 248, 240, 0.98);
+            backdrop-filter: blur(20px);
+            border-bottom-color: var(--charcoal);
+            padding: 1.5rem 4%;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-container {
+            max-width: 1800px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Fraunces', serif;
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--deep-green);
+            letter-spacing: -1px;
+            text-transform: lowercase;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--rust);
+            transition: width 0.3s;
+        }
+
+        .logo:hover::after {
+            width: 100%;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--charcoal);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--rust);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--rust);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .btn {
+            padding: 0.9rem 2.2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: none;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            display: inline-block;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: var(--rust);
+            color: white;
+            box-shadow: 0 8px 24px rgba(217, 118, 66, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: var(--terracotta);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(217, 118, 66, 0.35);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--charcoal);
+            border: 2px solid var(--charcoal);
+        }
+
+        .btn-outline:hover {
+            background: var(--charcoal);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            padding: 12rem 4% 6rem;
+            background: var(--warm-white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 10%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(217, 118, 66, 0.15), transparent 70%);
+            animation: float 20s ease-in-out infinite;
+            filter: blur(60px);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 10%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(45, 95, 76, 0.1), transparent 70%);
+            animation: float 25s ease-in-out infinite reverse;
+            filter: blur(60px);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-30px, -30px) scale(1.1); }
+        }
+
+        .hero-container {
+            max-width: 1800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-eyebrow {
+            font-family: 'Crimson Pro', serif;
+            font-style: italic;
+            font-size: 1.4rem;
+            color: var(--deep-green);
+            margin-bottom: 2rem;
+            animation: fadeIn 0.8s ease;
+            display: inline-block;
+            position: relative;
+        }
+
+        .hero-eyebrow::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 60px;
+            height: 2px;
+            background: var(--rust);
+            animation: expandLine 1s ease 0.5s both;
+        }
+
+        @keyframes expandLine {
+            from { width: 0; }
+            to { width: 60px; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(4rem, 10vw, 9rem);
+            font-weight: 900;
+            line-height: 0.95;
+            margin-bottom: 3rem;
+            color: var(--charcoal);
+            letter-spacing: -3px;
+            animation: fadeIn 0.8s ease 0.2s both;
+        }
+
+        .hero h1 .accent {
+            color: var(--rust);
+            display: block;
+            background: linear-gradient(135deg, var(--rust), var(--terracotta));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeIn 0.8s ease 0.4s both;
+        }
+
+        .hero-description {
+            max-width: 650px;
+            font-size: 1.4rem;
+            color: var(--charcoal);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+            animation: fadeIn 0.8s ease 0.6s both;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1.5rem;
+            animation: fadeIn 0.8s ease 0.8s both;
+        }
+
+        .hero-stats {
+            margin-top: 6rem;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            padding-top: 4rem;
+            border-top: 2px solid var(--charcoal);
+            animation: fadeIn 0.8s ease 1s both;
+        }
+
+        .stat-block {
+            text-align: center;
+            position: relative;
+            padding: 2rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .stat-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--warm-white);
+            border: 2px solid transparent;
+            transition: all 0.4s;
+            z-index: -1;
+        }
+
+        .stat-block:hover::before {
+            border-color: var(--rust);
+            transform: translate(-5px, -5px);
+            box-shadow: 5px 5px 0 var(--rust);
+        }
+
+        .stat-number {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(3rem, 5vw, 5rem);
+            font-weight: 900;
+            color: var(--deep-green);
+            display: block;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--charcoal);
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        /* Animated Background Elements */
+        .floating-shape {
+            position: absolute;
+            border: 2px solid var(--rust);
+            opacity: 0.1;
+            animation: floatShape 30s ease-in-out infinite;
+        }
+
+        .shape-1 {
+            width: 200px;
+            height: 200px;
+            top: 20%;
+            left: 10%;
+            border-radius: 50%;
+            animation-delay: 0s;
+        }
+
+        .shape-2 {
+            width: 150px;
+            height: 150px;
+            top: 60%;
+            right: 15%;
+            transform: rotate(45deg);
+            animation-delay: 5s;
+        }
+
+        .shape-3 {
+            width: 100px;
+            height: 100px;
+            bottom: 20%;
+            left: 20%;
+            border-radius: 50%;
+            animation-delay: 10s;
+        }
+
+        @keyframes floatShape {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(20px, -20px) rotate(90deg); }
+            50% { transform: translate(-20px, 20px) rotate(180deg); }
+            75% { transform: translate(20px, 20px) rotate(270deg); }
+        }
+
+        /* Marquee Section */
+        .marquee-section {
+            background: var(--charcoal);
+            padding: 2rem 0;
+            overflow: hidden;
+            border-top: 2px solid var(--charcoal);
+            border-bottom: 2px solid var(--charcoal);
+            position: relative;
+        }
+
+        .marquee-section::before {
+            content: '★';
+            position: absolute;
+            left: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            color: var(--rust);
+            animation: spin 4s linear infinite;
+            z-index: 10;
+        }
+
+        .marquee-section::after {
+            content: '★';
+            position: absolute;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            color: var(--rust);
+            animation: spin 4s linear infinite reverse;
+            z-index: 10;
+        }
+
+        @keyframes spin {
+            from { transform: translateY(-50%) rotate(0deg); }
+            to { transform: translateY(-50%) rotate(360deg); }
+        }
+
+        .marquee {
+            display: flex;
+            animation: scroll 30s linear infinite;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .marquee-content {
+            display: flex;
+            gap: 4rem;
+            padding: 0 2rem;
+            white-space: nowrap;
+        }
+
+        .marquee-item {
+            font-family: 'Fraunces', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--cream);
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        /* Feature Grid */
+        .features-section {
+            padding: 10rem 4%;
+            background: var(--cream);
+            position: relative;
+        }
+
+        .features-section .floating-shape {
+            opacity: 0.05;
+        }
+
+        .features-container {
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+
+        .section-intro {
+            max-width: 900px;
+            margin-bottom: 6rem;
+        }
+
+        .section-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--rust);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: inline-block;
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .section-label::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 2px;
+            background: var(--rust);
+        }
+
+        .section-title {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            color: var(--charcoal);
+            margin-bottom: 2rem;
+            letter-spacing: -2px;
+        }
+
+        .section-desc {
+            font-size: 1.3rem;
+            color: var(--charcoal);
+            line-height: 1.7;
+            opacity: 0.8;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--warm-white);
+            border: 2px solid var(--charcoal);
+            padding: 4rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            cursor: none;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--deep-green);
+            transform: translateY(100%) skewY(-2deg);
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 0;
+        }
+
+        .feature-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 80px;
+            height: 80px;
+            background: var(--rust);
+            border-radius: 50%;
+            transform: translate(50%, -50%) scale(0);
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1;
+        }
+
+        .feature-card:hover::before {
+            transform: translateY(0) skewY(0deg);
+        }
+
+        .feature-card:hover::after {
+            transform: translate(50%, -50%) scale(1);
+        }
+
+        .feature-card:hover {
+            border-color: var(--deep-green);
+            transform: translateY(-12px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-card > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .feature-card:hover h3,
+        .feature-card:hover p,
+        .feature-card:hover .feature-number {
+            color: white;
+        }
+
+        .feature-number {
+            font-family: 'Fraunces', serif;
+            font-size: 6rem;
+            font-weight: 900;
+            color: var(--rust);
+            line-height: 1;
+            margin-bottom: 2rem;
+            opacity: 0.3;
+            transition: all 0.4s;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            color: var(--charcoal);
+            transition: color 0.4s;
+        }
+
+        .feature-card p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: var(--charcoal);
+            opacity: 0.8;
+            transition: color 0.4s;
+        }
+
+        .feature-link {
+            margin-top: 2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--rust);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover .feature-link {
+            color: white;
+            gap: 1rem;
+        }
+
+        .feature-link::after {
+            content: '→';
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover .feature-link::after {
+            transform: translateX(5px);
+        }
+
+        /* Split Section */
+        .split-section {
+            background: var(--deep-green);
+            padding: 10rem 4%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .split-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.05), transparent 70%);
+            border-radius: 50%;
+        }
+
+        .split-container {
+            max-width: 1800px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .split-content {
+            color: white;
+        }
+
+        .split-content .section-label {
+            color: var(--sage);
+        }
+
+        .split-content .section-label::before {
+            background: var(--sage);
+        }
+
+        .split-content .section-title {
+            color: white;
+        }
+
+        .split-content p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        .split-visual {
+            position: relative;
+        }
+
+        .visual-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            position: relative;
+        }
+
+        .visual-item {
+            aspect-ratio: 1;
+            background: var(--warm-white);
+            border: 3px solid white;
+            overflow: hidden;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .visual-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(217, 118, 66, 0.8), rgba(45, 95, 76, 0.8));
+            opacity: 0;
+            transition: opacity 0.4s;
+            z-index: 1;
+        }
+
+        .visual-item:hover::before {
+            opacity: 1;
+        }
+
+        .visual-item:hover {
+            transform: scale(1.05) rotate(-2deg);
+            z-index: 10;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .visual-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .visual-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .visual-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-family: 'Fraunces', serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            opacity: 0;
+            transition: opacity 0.4s;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .visual-item:hover .visual-overlay {
+            opacity: 1;
+        }
+
+        /* Interactive Stats Panel */
+        .stats-panel {
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            background: white;
+            padding: 2rem;
+            border: 3px solid var(--charcoal);
+            min-width: 250px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .stats-panel-item {
+            margin-bottom: 1rem;
+        }
+
+        .stats-panel-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .stats-panel-label {
+            font-size: 0.9rem;
+            color: var(--charcoal);
+            opacity: 0.7;
+        }
+
+        .stats-panel-value {
+            font-family: 'Fraunces', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--rust);
+        }
+
+        /* Testimonial Section */
+        .testimonial-section {
+            padding: 10rem 4%;
+            background: var(--rust);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonial-section::before {
+            content: '"';
+            position: absolute;
+            top: 5rem;
+            left: 4%;
+            font-family: 'Fraunces', serif;
+            font-size: 25rem;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.05);
+            line-height: 1;
+            z-index: 0;
+        }
+
+        .testimonial-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-quote {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 900;
+            line-height: 1.3;
+            margin-bottom: 3rem;
+            letter-spacing: -1px;
+        }
+
+        .testimonial-author {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .testimonial-role {
+            font-family: 'Crimson Pro', serif;
+            font-style: italic;
+            font-size: 1.1rem;
+            opacity: 0.8;
+            margin-top: 0.5rem;
+        }
+
+        .testimonial-stars {
+            margin-top: 2rem;
+            font-size: 2rem;
+            color: var(--gold);
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            padding: 10rem 4%;
+            background: var(--warm-white);
+            position: relative;
+        }
+
+        .pricing-container {
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .pricing-card {
+            background: var(--cream);
+            border: 3px solid var(--charcoal);
+            padding: 4rem 3rem;
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: none;
+        }
+
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            border: 3px solid var(--rust);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .pricing-card:hover::before {
+            opacity: 1;
+        }
+
+        .pricing-card.featured {
+            background: var(--charcoal);
+            color: white;
+            transform: scale(1.08);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.2);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: var(--rust);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .pricing-card.featured .pricing-name,
+        .pricing-card.featured .pricing-price,
+        .pricing-card.featured .pricing-features li {
+            color: white;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.08) translateY(-15px);
+        }
+
+        .pricing-name {
+            font-family: 'Fraunces', serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            color: var(--charcoal);
+        }
+
+        .pricing-price {
+            font-size: 3.5rem;
+            font-weight: 900;
+            font-family: 'Fraunces', serif;
+            margin-bottom: 2rem;
+            color: var(--rust);
+        }
+
+        .pricing-card.featured .pricing-price {
+            color: var(--gold);
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 3rem;
+        }
+
+        .pricing-features li {
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            color: var(--charcoal);
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--rust);
+            font-weight: 900;
+        }
+
+        .pricing-card.featured .pricing-features li {
+            border-bottom-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .pricing-card.featured .pricing-features li::before {
+            color: var(--gold);
+        }
+
+        /* Apps Showcase */
+        .apps-section {
+            padding: 10rem 4%;
+            background: var(--navy);
+            color: white;
+        }
+
+        .apps-showcase {
+            max-width: 1800px;
+            margin: 4rem auto 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 2rem;
+        }
+
+        .app-item {
+            aspect-ratio: 1;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-item::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: var(--rust);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .app-item:hover::before {
+            width: 200%;
+            height: 200%;
+        }
+
+        .app-item:hover {
+            border-color: var(--rust);
+            transform: translateY(-10px) rotate(5deg);
+        }
+
+        .app-item span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* CTA Banner */
+        .cta-banner {
+            padding: 10rem 4%;
+            background: var(--navy);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-banner::before,
+        .cta-banner::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border: 2px solid rgba(217, 118, 66, 0.2);
+            border-radius: 50%;
+        }
+
+        .cta-banner::before {
+            top: -200px;
+            left: -200px;
+            animation: rotate 20s linear infinite;
+        }
+
+        .cta-banner::after {
+            bottom: -200px;
+            right: -200px;
+            animation: rotate 20s linear infinite reverse;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .cta-banner-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-banner h2 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(3rem, 6vw, 5.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            letter-spacing: -2px;
+        }
+
+        .cta-banner p {
+            font-size: 1.4rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        .cta-banner .btn-primary {
+            background: white;
+            color: var(--navy);
+            font-size: 1.1rem;
+            padding: 1.2rem 3rem;
+        }
+
+        .cta-banner .btn-primary:hover {
+            background: var(--cream);
+            transform: translateY(-5px) scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--charcoal);
+            color: white;
+            padding: 6rem 4% 3rem;
+            position: relative;
+        }
+
+        .footer-container {
+            max-width: 1800px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+            padding-bottom: 4rem;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .footer-brand h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            color: var(--rust);
+            text-transform: lowercase;
+        }
+
+        .footer-brand p {
+            opacity: 0.8;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .footer-newsletter {
+            position: relative;
+        }
+
+        .footer-newsletter input {
+            width: 100%;
+            padding: 1.2rem 1.5rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            background: transparent;
+            color: white;
+            margin-bottom: 1rem;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        .footer-newsletter input:focus {
+            outline: none;
+            border-color: var(--rust);
+        }
+
+        .footer-newsletter input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .footer-newsletter button {
+            width: 100%;
+        }
+
+        .footer-links h4 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.3rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        .footer-links a::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--rust);
+            padding-left: 20px;
+        }
+
+        .footer-links a:hover::before {
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            opacity: 0.6;
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 2rem;
+        }
+
+        /* Scroll Progress Bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: var(--rust);
+            z-index: 9999;
+            transform-origin: left;
+            transition: transform 0.1s;
+        }
+
+        /* Animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stagger-1 { transition-delay: 0.1s; }
+        .stagger-2 { transition-delay: 0.2s; }
+        .stagger-3 { transition-delay: 0.3s; }
+        .stagger-4 { transition-delay: 0.4s; }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .hero-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .split-container {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                cursor: auto;
+            }
+
+            .cursor,
+            .cursor-follower {
+                display: none;
+            }
+
+            nav {
+                padding: 1.5rem 4%;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 10rem 4% 4rem;
+            }
+
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .apps-showcase {
+                grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress"></div>
+
+    <!-- Navigation -->
+    <nav id="nav">
+        <div class="nav-container">
+            <div class="logo">shopify</div>
+            <ul class="nav-links">
+                <li><a href="#solutions">Solutions</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#resources">Resources</a></li>
+                <li><a href="#" class="btn btn-primary">Start Free Trial</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+        
+        <div class="hero-container">
+            <div class="hero-eyebrow">For dreamers, doers, and builders</div>
+            <h1>
+                Build something
+                <span class="accent">beautiful.</span>
+            </h1>
+            <p class="hero-description">
+                The commerce platform trusted by millions of entrepreneurs worldwide. Start selling in minutes, scale to millions in revenue, and build the business you've always imagined.
+            </p>
+            <div class="hero-cta">
+                <a href="#" class="btn btn-primary">Start Your Journey</a>
+                <a href="#" class="btn btn-outline">Explore Features</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-block">
+                    <span class="stat-number" data-target="2000000">0</span>
+                    <span class="stat-label">Active Merchants</span>
+                </div>
+                <div class="stat-block">
+                    <span class="stat-number">$1T+</span>
+                    <span class="stat-label">Total Sales</span>
+                </div>
+                <div class="stat-block">
+                    <span class="stat-number" data-target="175">0</span>
+                    <span class="stat-label">Countries</span>
+                </div>
+                <div class="stat-block">
+                    <span class="stat-number">99.99%</span>
+                    <span class="stat-label">Uptime</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee-section">
+        <div class="marquee">
+            <div class="marquee-content">
+                <span class="marquee-item">Sell Anywhere ★</span>
+                <span class="marquee-item">Scale Globally ★</span>
+                <span class="marquee-item">Built for Growth ★</span>
+                <span class="marquee-item">Trusted Platform ★</span>
+                <span class="marquee-item">Sell Anywhere ★</span>
+                <span class="marquee-item">Scale Globally ★</span>
+                <span class="marquee-item">Built for Growth ★</span>
+                <span class="marquee-item">Trusted Platform ★</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        
+        <div class="features-container">
+            <div class="section-intro fade-in-up">
+                <div class="section-label">WHAT WE OFFER</div>
+                <h2 class="section-title">Everything you need to sell online, offline, and everywhere in between</h2>
+                <p class="section-desc">A complete commerce platform with all the tools you need to start, run, and grow your business.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card fade-in-up stagger-1">
+                    <div class="feature-number">01</div>
+                    <h3>Online Store Builder</h3>
+                    <p>Create a stunning online store with our drag-and-drop builder. Choose from hundreds of professional themes or design something completely custom.</p>
+                    <a href="#" class="feature-link">Learn more</a>
+                </div>
+                <div class="feature-card fade-in-up stagger-2">
+                    <div class="feature-number">02</div>
+                    <h3>Point of Sale</h3>
+                    <p>Sell in person with our POS system. Accept payments, manage inventory, and sync everything with your online store automatically.</p>
+                    <a href="#" class="feature-link">Learn more</a>
+                </div>
+                <div class="feature-card fade-in-up stagger-3">
+                    <div class="feature-number">03</div>
+                    <h3>Marketing Tools</h3>
+                    <p>Reach customers where they are with built-in marketing tools. Email campaigns, social media ads, and SEO optimization all in one place.</p>
+                    <a href="#" class="feature-link">Learn more</a>
+                </div>
+                <div class="feature-card fade-in-up stagger-4">
+                    <div class="feature-number">04</div>
+                    <h3>Analytics & Insights</h3>
+                    <p>Make smarter decisions with real-time data. Track sales, understand customer behavior, and optimize your business performance.</p>
+                    <a href="#" class="feature-link">Learn more</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Split Section -->
+    <section class="split-section" id="solutions">
+        <div class="split-container">
+            <div class="split-content fade-in-up">
+                <div class="section-label">GLOBAL REACH</div>
+                <h2 class="section-title">Sell to the world from day one</h2>
+                <p>Expand your business globally with multi-currency support, international shipping, and localized checkout experiences. Shopify handles the complexity so you can focus on growth.</p>
+                <a href="#" class="btn btn-primary">Learn About Markets</a>
+            </div>
+            <div class="split-visual fade-in-up">
+                <div class="visual-grid">
+                    <div class="visual-item">
+                        <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=600&h=600&fit=crop" alt="Store">
+                        <div class="visual-overlay">Retail</div>
+                    </div>
+                    <div class="visual-item">
+                        <img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=600&h=600&fit=crop" alt="Mobile">
+                        <div class="visual-overlay">Mobile</div>
+                    </div>
+                    <div class="visual-item">
+                        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=600&fit=crop" alt="Workspace">
+                        <div class="visual-overlay">Workspace</div>
+                    </div>
+                    <div class="visual-item">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=600&fit=crop" alt="Analytics">
+                        <div class="visual-overlay">Analytics</div>
+                    </div>
+                </div>
+                <div class="stats-panel">
+                    <div class="stats-panel-item">
+                        <div class="stats-panel-label">Conversion Rate</div>
+                        <div class="stats-panel-value">+36%</div>
+                    </div>
+                    <div class="stats-panel-item">
+                        <div class="stats-panel-label">Global Reach</div>
+                        <div class="stats-panel-value">175+</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial -->
+    <section class="testimonial-section">
+        <div class="testimonial-container">
+            <blockquote class="testimonial-quote">
+                "Shopify transformed our small handmade business into a thriving global brand. We couldn't have done it without their platform."
+            </blockquote>
+            <div class="testimonial-stars">★★★★★</div>
+            <div class="testimonial-author">Sarah Ahmed</div>
+            <div class="testimonial-role">Founder, Heritage Crafts Pakistan</div>
+        </div>
+    </section>
+
+    <!-- Pricing Preview -->
+    <section class="pricing-section" id="pricing">
+        <div class="pricing-container">
+            <div class="section-intro fade-in-up">
+                <div class="section-label">TRANSPARENT PRICING</div>
+                <h2 class="section-title">Plans that grow with your business</h2>
+                <p class="section-desc">Choose the plan that's right for you. Upgrade, downgrade, or cancel anytime.</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card fade-in-up stagger-1">
+                    <h3 class="pricing-name">Basic</h3>
+                    <div class="pricing-price">$39<span style="font-size: 1.2rem; font-weight: 400;">/mo</span></div>
+                    <ul class="pricing-features">
+                        <li>Online store</li>
+                        <li>Unlimited products</li>
+                        <li>24/7 support</li>
+                        <li>Sales channels</li>
+                        <li>Manual order creation</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline">Get Started</a>
+                </div>
+                <div class="pricing-card featured fade-in-up stagger-2">
+                    <div class="pricing-badge">Most Popular</div>
+                    <h3 class="pricing-name">Shopify</h3>
+                    <div class="pricing-price">$105<span style="font-size: 1.2rem; font-weight: 400;">/mo</span></div>
+                    <ul class="pricing-features">
+                        <li>Everything in Basic</li>
+                        <li>Professional reports</li>
+                        <li>Lower transaction fees</li>
+                        <li>5 staff accounts</li>
+                        <li>Gift cards</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">Get Started</a>
+                </div>
+                <div class="pricing-card fade-in-up stagger-3">
+                    <h3 class="pricing-name">Advanced</h3>
+                    <div class="pricing-price">$399<span style="font-size: 1.2rem; font-weight: 400;">/mo</span></div>
+                    <ul class="pricing-features">
+                        <li>Everything in Shopify</li>
+                        <li>Advanced reports</li>
+                        <li>Lowest transaction fees</li>
+                        <li>15 staff accounts</li>
+                        <li>Third-party rates</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Apps Section -->
+    <section class="apps-section">
+        <div class="section-intro fade-in-up" style="text-align: center; color: white; max-width: 900px; margin: 0 auto 4rem;">
+            <div class="section-label" style="color: var(--sage);">APP ECOSYSTEM</div>
+            <h2 class="section-title" style="color: white;">13,000+ apps to extend your store</h2>
+            <p class="section-desc" style="color: rgba(255, 255, 255, 0.8);">Add the specialized features your business needs from the Shopify App Store.</p>
+        </div>
+        <div class="apps-showcase">
+            <div class="app-item fade-in-up stagger-1"><span>📧</span></div>
+            <div class="app-item fade-in-up stagger-2"><span>📱</span></div>
+            <div class="app-item fade-in-up stagger-3"><span>💬</span></div>
+            <div class="app-item fade-in-up stagger-4"><span>📦</span></div>
+            <div class="app-item fade-in-up stagger-1"><span>🎯</span></div>
+            <div class="app-item fade-in-up stagger-2"><span>🔔</span></div>
+            <div class="app-item fade-in-up stagger-3"><span>🌐</span></div>
+            <div class="app-item fade-in-up stagger-4"><span>📸</span></div>
+            <div class="app-item fade-in-up stagger-1"><span>🎨</span></div>
+            <div class="app-item fade-in-up stagger-2"><span>📊</span></div>
+            <div class="app-item fade-in-up stagger-3"><span>🛒</span></div>
+            <div class="app-item fade-in-up stagger-4"><span>💰</span></div>
+        </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="cta-banner">
+        <div class="cta-banner-container">
+            <h2 class="fade-in-up">Ready to build your empire?</h2>
+            <p class="fade-in-up">Join millions of entrepreneurs who chose Shopify to start their journey. Try it free for 3 days.</p>
+            <a href="#" class="btn btn-primary fade-in-up">Start Your Free Trial</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>shopify</h3>
+                <p>Empowering entrepreneurs in Pakistan and around the world to build, manage, and grow their businesses.</p>
+                <div class="footer-newsletter">
+                    <input type="email" placeholder="Enter your email for updates">
+                    <button class="btn btn-primary">Subscribe</button>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Products</h4>
+                <ul>
+                    <li><a href="#">Online Store</a></li>
+                    <li><a href="#">Point of Sale</a></li>
+                    <li><a href="#">Shopify Plus</a></li>
+                    <li><a href="#">Shop Pay</a></li>
+                    <li><a href="#">Shopify Markets</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Partners</a></li>
+                    <li><a href="#">Affiliates</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Community</a></li>
+                    <li><a href="#">Tools</a></li>
+                    <li><a href="#">API Docs</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">API</a></li>
+                    <li><a href="#">Status</a></li>
+                    <li><a href="#">Changelog</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Shopify Pakistan. All rights reserved.</p>
+            <div class="footer-legal">
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Cookies</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Custom Cursor
+        const cursor = document.querySelector('.cursor');
+        const cursorFollower = document.querySelector('.cursor-follower');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            setTimeout(() => {
+                cursorFollower.style.left = e.clientX + 'px';
+                cursorFollower.style.top = e.clientY + 'px';
+            }, 100);
+        });
+
+        document.querySelectorAll('a, button, .feature-card, .pricing-card').forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('active'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('active'));
+        });
+
+        // Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const scrollProgress = document.querySelector('.scroll-progress');
+            const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrolled = (window.scrollY / scrollHeight) * 100;
+            scrollProgress.style.transform = `scaleX(${scrolled / 100})`;
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Animated Counter for Stats
+        const animateCounter = (element) => {
+            const target = parseInt(element.getAttribute('data-target'));
+            if (!target) return;
+            
+            const duration = 2000;
+            const step = target / (duration / 16);
+            let current = 0;
+
+            const updateCounter = () => {
+                current += step;
+                if (current < target) {
+                    element.textContent = Math.floor(current).toLocaleString() + '+';
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    element.textContent = target.toLocaleString() + '+';
+                }
+            };
+
+            updateCounter();
+        };
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.classList.contains('counted')) {
+                    animateCounter(entry.target);
+                    entry.target.classList.add('counted');
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.stat-number[data-target]').forEach(el => {
+            statsObserver.observe(el);
+        });
+
+        // Duplicate marquee for infinite scroll
+        const marquee = document.querySelector('.marquee');
+        const marqueeContent = marquee.querySelector('.marquee-content');
+        marquee.appendChild(marqueeContent.cloneNode(true));
+
+        // Navigation scroll effect
+        const nav = document.getElementById('nav');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+
+            lastScroll = currentScroll;
+        });
+
+        // Parallax effect on scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.hero::before, .hero::after');
+            
+            parallaxElements.forEach(el => {
+                const speed = 0.5;
+                el.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
